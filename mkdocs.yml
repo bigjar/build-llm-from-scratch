@@ -1,0 +1,105 @@
+site_name: 从 0 到 1 构建大语言模型
+site_description: 原理、架构与全链路工程实践 —— 基于纯 PyTorch 打造现代大语言模型
+site_author: bigjar
+site_url: https://bigjar.github.io/build-llm-from-scratch/
+repo_name: bigjar/build-llm-from-scratch
+repo_url: https://github.com/bigjar/build-llm-from-scratch
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.path
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/brightness-7
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/brightness-4
+        name: 切换到浅色模式
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/bigjar/wang-llm
+      name: 配套源码仓库 wang-llm
+
+nav:
+  - 序言与阅读指南: index.md
+  - 第一篇：全局认知与数据基石:
+      - 第 1 章：大语言模型全景与最小可运行闭环: part1/ch01_overview.md
+      - 第 2 章：分词器从零实现——Byte-level BPE 与对话协议: part1/ch02_tokenizer.md
+      - 第 3 章：预训练数据工程——清洗、流式分片与跨文档隔离: part1/ch03_data.md
+  - 第二篇：现代 Transformer 核心架构:
+      - 第 4 章：主干演进——Pre-Norm RMSNorm、SwiGLU 与残差初始化: part2/ch04_backbone.md
+      - 第 5 章：旋转位置编码（RoPE）与长上下文基础: part2/ch05_rope.md
+      - 第 6 章：现代注意力机制——GQA、QK-Norm 与 FlashAttention: part2/ch06_attention.md
+  - 第三篇：稀疏化、记忆与连接结构进阶:
+      - 第 7 章：混合专家模型（MoE）与无辅助损失负载均衡: part3/ch07_moe.md
+      - 第 8 章：多 Token 预测（MTP）: part3/ch08_mtp.md
+      - 第 9 章：残差、记忆与稀疏注意力进阶——mHC、Engram 与 DSA: part3/ch09_advanced_arch.md
+  - 第四篇：预训练引擎与规模化:
+      - 第 10 章：优化器与学习率调度——AdamW、Muon 与 WSD: part4/ch10_optimizer.md
+      - 第 11 章：混合精度、显存优化与分布式训练（DDP / FSDP）: part4/ch11_distributed.md
+  - 第五篇：后训练对齐、推理强化学习与部署:
+      - 第 12 章：监督微调（SFT）与精确 Loss Mask: part5/ch12_sft.md
+      - 第 13 章：人类偏好对齐（DPO）: part5/ch13_dpo.md
+      - 第 14 章：可验证奖励强化学习（GRPO / RLVR）与思维链推理: part5/ch14_grpo.md
+      - 第 15 章：高效推理、评测与生态部署: part5/ch15_inference.md
+  - 附录:
+      - 附录 A：单元测试驱动的 LLM 排坑手册: appendix/appendix_a_debug.md
+      - 附录 B：从个人设备到多卡集群的算力估算与训练清单: appendix/appendix_b_compute.md
